@@ -38,8 +38,18 @@ dev = [
     "testlib[host]",
 ]
 
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2025.11.12",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "urllib3==2.6.2",
+]
+
 [tool.uv.sources]
 testlib = { path = "../testlib", editable = true }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2025.11.12/cf5dad77-1d7c-443c-9233-f4b4716075df/e7cb7561-6342-445b-8702-9bc9e0d915b5/certifi-2025.11.12-py3-none-any.whl" }
+urllib3 = { url = "https://patch.socket.dev/patch/pypi/urllib3/2.6.2/48e62ae4-642f-4fc2-bb28-a68fca7e5862/a2253b77-3042-41c3-8445-1cfaf78711ff/urllib3-2.6.2-py3-none-any.whl" }
 
 [project.urls]
 "Homepage" = "https://github.com/cloudflare/workers-py"

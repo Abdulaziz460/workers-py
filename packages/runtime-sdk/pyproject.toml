@@ -26,8 +26,15 @@ dev = [
   "testlib[host]",
 ]
 
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2026.7.22",
+]
+
 [tool.uv.sources]
 testlib = { path = "../testlib", editable = true }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.7.22/acda8818-f639-4d1d-a973-6dd08edf7eac/7311547c-be5f-420f-a6fa-1808bae1b649/certifi-2026.7.22-py3-none-any.whl" }
 
 [project.urls]
 "Homepage" = "https://github.com/cloudflare/workers-py"
